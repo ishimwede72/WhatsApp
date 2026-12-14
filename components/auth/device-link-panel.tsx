@@ -17,16 +17,23 @@ type PairingRequest = { code: string; expiresAt: string }
  * scanning it opens this page with `?code=…`, where the signed-in owner approves the pairing.
  * Nothing is simulated — an unapproved code simply expires after two minutes.
  */
-export function DeviceLinkPanel({ initialTab = 'scan' }: { initialTab?: 'scan' | 'code' }) {
+export function DeviceLinkPanel({
+  initialTab = 'scan',
+  initialCode,
+}: {
+  initialTab?: 'scan' | 'code'
+  initialCode?: string
+}) {
   const router = useRouter()
   const [tab, setTab] = useState<'scan' | 'code'>(initialTab)
   const [request, setRequest] = useState<PairingRequest | null>(null)
   const [qr, setQr] = useState<string | null>(null)
   const [qrError, setQrError] = useState<string | null>(null)
   const [approvedCode, setApprovedCode] = useState<string | null>(null)
-  const [entry, setEntry] = useState('')
+  const [entry, setEntry] = useState((initialCode ?? '').toUpperCase())
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
+  const [signedIn, setSignedIn] = useState<boolean | null>(null)
 
   // Mint a pairing code and render it as a QR of our own approval URL.
   useEffect(() => {
@@ -54,6 +61,19 @@ export function DeviceLinkPanel({ initialTab = 'scan' }: { initialTab?: 'scan' |
       cancelled = true
     }
   }, [tab])
+
+  // The scanned URL is only approvable by a signed-in owner; say so plainly instead of failing later.
+  useEffect(() => {
+    if (tab !== 'code' || !initialCode) return
+    void (async () => {
+      try {
+        const res = await api.get<{ user: { id: string } | null }>('/api/auth/session')
+        setSignedIn(Boolean(res.data?.user))
+      } catch {
+        setSignedIn(false)
+      }
+    })()
+  }, [tab, initialCode])
 
   // Poll for approval — the same transition WhatsApp Web performs after a scan.
   useEffect(() => {
@@ -195,6 +215,15 @@ export function DeviceLinkPanel({ initialTab = 'scan' }: { initialTab?: 'scan' |
             Enter the 8-character pairing code shown on the device that is already signed in. You must be signed in here
             too — that is what proves you own the account.
           </p>
+          {signedIn === false ? (
+            <p role="status" className="rounded-lg bg-[#fff3e0] px-3 py-2.5 text-[13.5px] leading-relaxed text-[#7a4a00]">
+              You are not signed in on this browser, so this pairing cannot be approved yet.{' '}
+              <Link href="/auth/login?next=/app/chats" className="font-medium underline">
+                Sign in first
+              </Link>{' '}
+              — then open this link again.
+            </p>
+          ) : null}
           <FormField label="Pairing code" htmlFor="entry" hint="Expires after two minutes.">
             <Input
               id="entry"

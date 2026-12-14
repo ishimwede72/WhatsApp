@@ -1,15 +1,17 @@
 # WhatsApp Messenger
 
-A full-stack, WhatsApp-inspired messaging platform: real-time chat, groups, status updates, channels,
-communities, voice/video calls, media sharing and a complete account/privacy/security surface.
+A full-stack messaging platform whose interface follows the official WhatsApp Web product: scan-to-log-in
+entry, the three-column rail/list/chat shell, doodle wallpaper, tailed bubbles with blue read ticks, status
+rings, call history and flat settings rows. Real-time chat, groups, status updates, channels, communities,
+voice/video calls, media sharing and a complete account/privacy/security surface.
 
 Built with **TypeScript**, **React 19 + Next.js 15 (App Router)**, **Tailwind CSS 4**, **Zustand**,
 **PostgreSQL** (plain `pg`, no ORM), **Socket.IO**, **WebRTC**, **Zod**, **Vitest** and **Docker**.
 
-> **Independence.** This is an original implementation: its own logo mark, palette, copy and code.
-> It contains no WhatsApp/Meta assets, and none of the code is derived from theirs. "WhatsApp" here is
-> the product name used in the specification this project implements; the app is not affiliated with,
-> endorsed by, or a clone of Meta's product.
+> **Independence.** The look is aligned with WhatsApp on purpose, but this is a from-scratch codebase and ships
+> **no Meta/WhatsApp asset files**: the mark is our own SVG, the doodle wallpaper is our own SVG tile, the icons
+> come from the MIT-licensed Lucide set, and the copy and demo data are ours. "WhatsApp" is the product name in
+> the specification this project implements; the app is not affiliated with, endorsed by, or built from Meta's code.
 >
 > **Encryption honesty.** Messages are encrypted in transit (TLS) and at rest (database/storage level),
 > but this project does **not** implement end-to-end encryption and does not claim to. See
@@ -67,7 +69,7 @@ npm run db:seed       # demo people, chats, statuses, channel, community, calls
 npm run dev           # Next + Socket.IO on http://localhost:3000
 ```
 
-Demo sign-in: **amina@oryxchat.dev** / **OryxDemo!234**
+Demo sign-in: **amina@oryxchat.dev** / **OryxDemo!234** (the `/` route shows the WhatsApp Web scan-to-log-in screen — use *Log in with phone number*, or go straight to `/auth/login`)
 (also `kwame@`, `leila@`, `tomas@`, `nadia@`, `yusuf@` with the same password).
 
 To point at a real Postgres/Supabase instead, set `DATABASE_URL` (and `DATABASE_SSL=require` for

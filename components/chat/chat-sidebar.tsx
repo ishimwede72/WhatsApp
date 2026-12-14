@@ -5,7 +5,6 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   Archive,
   BellOff,
-  CheckCheck,
   MessageSquarePlus,
   Pin,
   Plus,
@@ -155,7 +154,7 @@ export function ChatSidebar({
   const mobileChat = pathname?.startsWith('/app/chat/')
   return (
     <div className={cn('flex h-full min-h-0 flex-col', mobileChat ? 'hidden lg:flex' : 'flex')}>
-      <header className="flex h-[59px] shrink-0 items-center justify-between gap-2 bg-[var(--surface)] px-4 dark:bg-[#111b21]">
+      <header className="flex h-[59px] shrink-0 items-center justify-between gap-2 bg-[var(--header)] px-4 dark:bg-[#202c33]">
         <div className="flex min-w-0 items-center gap-2">
           <h1 className="truncate text-[16px] font-medium text-[var(--text)]">Chats</h1>
           {totalUnread > 0 ? (
@@ -198,7 +197,7 @@ export function ChatSidebar({
         </div>
       </header>
 
-      <div className="shrink-0 bg-[var(--surface)] px-3 pb-2 pt-1 dark:bg-[#111b21]">
+      <div className="shrink-0 bg-[var(--header)] px-3 pb-2 pt-1 dark:bg-[#202c33]">
         <SearchField
           value={query}
           onChange={setQuery}
@@ -207,7 +206,7 @@ export function ChatSidebar({
       </div>
 
       <div
-        className="flex shrink-0 gap-2 overflow-x-auto no-scrollbar bg-[var(--surface)] px-3 pb-2.5 dark:bg-[#111b21]"
+        className="flex shrink-0 gap-2 overflow-x-auto no-scrollbar bg-[var(--header)] px-3 pb-2.5 dark:bg-[#202c33]"
         role="tablist"
         aria-label="Chat filters"
       >
@@ -291,7 +290,7 @@ export function ChatSidebar({
                       <span
                         className={cn(
                           'shrink-0 text-[12px] tabular-nums',
-                          c.unreadCount ? 'font-medium text-[var(--unread)] dark:text-[#00a884]' : 'text-[var(--text-muted)]',
+                          c.unreadCount ? 'font-medium text-[#0b7f5b] dark:text-[#25d366]' : 'text-[var(--text-secondary)]',
                         )}
                       >
                         {c.lastMessageAt ? relativeTime(c.lastMessageAt) : ''}
@@ -313,9 +312,7 @@ export function ChatSidebar({
                           <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-[var(--unread)] px-1.5 text-[11px] font-semibold text-white dark:bg-[#00a884] dark:text-[#111b21]">
                             {c.unreadCount > 99 ? '99+' : c.unreadCount}
                           </span>
-                        ) : (
-                          <CheckCheck className="h-[15px] w-[15px] text-[var(--tick)]" aria-hidden />
-                        )}
+                        ) : null}
                       </span>
                     </div>
                   </div>

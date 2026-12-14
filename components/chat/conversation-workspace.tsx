@@ -418,7 +418,7 @@ export function ConversationWorkspace({
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* ------------------------------------------------------------ header */}
-      <header className="flex h-[59px] shrink-0 items-center gap-2 bg-[var(--header)] px-3 dark:bg-[#202c33]">
+      <header className="flex h-[59px] shrink-0 items-center gap-2 bg-[var(--header)] px-2 sm:px-4 dark:bg-[#202c33]">
         <Link
           href="/app/chats"
           aria-label="Back to chats"
@@ -575,11 +575,11 @@ export function ConversationWorkspace({
                 {group.label}
               </span>
             </div>
-            <ul className="space-y-[3px]">
+            <ul className="flex flex-col gap-[2px]">
               {group.items.map((message, index) => (
                 <MessageRow
                   key={message.id}
-                  tail={index === 0 || group.items[index - 1]?.sender?.id !== message.sender?.id}
+                  tail={group.items[index + 1]?.sender?.id !== message.sender?.id}
                   message={message}
                   mine={message.sender?.id === currentUserId}
                   showSender={isGroup}

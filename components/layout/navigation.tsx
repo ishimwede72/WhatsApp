@@ -76,7 +76,7 @@ export function NavigationRail({ unread }: { unread: number }) {
   return (
     <nav
       aria-label="Primary"
-      className="flex h-full w-[64px] shrink-0 flex-col items-center bg-[var(--surface)] py-0"
+      className="flex h-full w-[64px] shrink-0 flex-col items-center bg-[var(--header)] py-0 dark:bg-[#111b21]"
     >
       <div className="flex w-full items-center justify-center py-[14px]">
         <Link href="/app/chats" aria-label="Chats" className="block">
@@ -188,7 +188,7 @@ export function MobileNav({ unread }: { unread: number }) {
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-0 left-0 right-0 z-30 flex border-t border-[var(--border)] bg-[var(--surface)] pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-30 flex border-t border-[var(--divider)] bg-[var(--surface)] pb-[env(safe-area-inset-bottom)] md:hidden dark:border-[#222d34] dark:bg-[#111b21]"
     >
       {items.map(({ href, label, icon: Icon, badge }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`)
@@ -196,17 +196,13 @@ export function MobileNav({ unread }: { unread: number }) {
           <Link
             key={href}
             href={href}
+            aria-current={active ? 'page' : undefined}
             className={cn(
-              'relative flex flex-1 flex-col items-center gap-1 pb-1.5 pt-2 text-[11px] font-medium',
-              active ? 'text-[var(--text)]' : 'text-[var(--text-secondary)]',
+              'relative flex flex-1 flex-col items-center gap-[3px] pb-1.5 pt-1.5 text-[11.5px] font-medium',
+              active ? 'text-[var(--primary)] dark:text-[#00a884]' : 'text-[var(--text-secondary)]',
             )}
           >
-            <span
-              className={cn(
-                'grid h-8 w-16 place-items-center rounded-full transition-colors',
-                active ? 'bg-[var(--primary-soft)] text-[var(--primary)] dark:bg-[#103529] dark:text-[#00a884]' : '',
-              )}
-            >
+            <span className="grid h-8 w-16 place-items-center">
               <Icon className="h-[21px] w-[21px]" aria-hidden />
             </span>
             {label}

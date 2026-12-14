@@ -35,9 +35,10 @@ single screenshot. The links below were used during design; findings are summari
 | 25 | Business catalog | <https://www.bing.com/images/search?q=WhatsApp+Business+catalog+product+interface> | Product cards with price + availability badge |
 | 26 | Mobile | <https://www.bing.com/images/search?q=WhatsApp+modern+mobile+messaging+interface> | Single column, bottom nav, full-screen chat |
 
-**Originality rules applied:** our own mark (a geometric oryx horn pair in a rounded square), our own green
-palette (see §2), original copy ("WhatsApp Messenger"), fictional demo people and content. No WhatsApp logo, wordmark,
-screenshot, or icon set is redistributed.
+**Design position.** The interface deliberately matches the official WhatsApp Web product: same palette, same
+three-column shell, same scan-to-login entry screen, same bubble and list-row anatomy. What we do *not* ship is any
+Meta/WhatsApp asset file — the mark is our own SVG, the doodle wallpaper is our own SVG tile, and every icon comes
+from the MIT-licensed Lucide set. Copy, demo people and seeded content are fictional.
 
 ## 2. Design tokens
 
@@ -47,55 +48,64 @@ class on `<html>` switches (`light` / `dark`, default `system` → resolved befo
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--primary` | `#0E7A5F` | `#25B884` |
-| `--primary-hover` | `#0B6650` | `#31C993` |
-| `--primary-contrast` | `#FFFFFF` | `#05231A` |
-| `--secondary` | `#127F86` (deep teal) | `#38C2C9` |
-| `--accent` | `#D97706` (amber) | `#F5B54A` |
-| `--bg` | `#F3F5F4` | `#0C1110` |
-| `--sidebar` | `#FFFFFF` | `#141A18` |
-| `--chat-bg` | `#EDF1EF` | `#0F1614` |
-| `--surface` | `#FFFFFF` | `#1A211F` |
-| `--surface-elevated` | `#FFFFFF` | `#232B28` |
-| `--text` | `#0F1B17` | `#E7EEEA` |
-| `--text-secondary` | `#4A5A54` | `#A7B5AE` |
-| `--text-muted` | `#7A8A83` | `#7C8B84` |
-| `--border` | `#DCE3E0` | `#26302C` |
-| `--divider` | `#E8EDEB` | `#1F2724` |
-| `--bubble-out` | `#D8F3E5` | `#12503E` |
-| `--bubble-in` | `#FFFFFF` | `#1F2926` |
-| `--success` | `#15803D` | `#4ADE80` |
-| `--warning` | `#B45309` | `#FBBF24` |
-| `--error` | `#B91C1C` | `#F87171` |
-| `--info` | `#1D4ED8` | `#60A5FA` |
+| `--primary` | `#008069` | `#00A884` |
+| `--primary-hover` | `#017561` | `#06CF9C` |
+| `--primary-contrast` | `#FFFFFF` | `#111B21` |
+| `--secondary` | `#027EB5` | `#53BDEB` |
+| `--accent` | `#8696A0` | `#8696A0` |
+| `--bg` | `#F0F2F5` | `#0B141A` |
+| `--cream` (entry pages) | `#FCF5EB` | `#111B21` |
+| `--header` (bars, composer) | `#F0F2F5` | `#202C33` |
+| `--surface` / `--sidebar` | `#FFFFFF` | `#111B21` |
+| `--chat-bg` | `#EFEAE2` | `#0B141A` |
+| `--text` | `#111B21` | `#E9EDEF` |
+| `--text-secondary` | `#667781` | `#8696A0` |
+| `--text-muted` | `#8696A0` | `#667781` |
+| `--border` | `#E9EDEF` | `#222D34` |
+| `--divider` | `#F0F2F5` | `#222D34` |
+| `--bubble-out` | `#D9FDD3` | `#005C4B` |
+| `--bubble-in` | `#FFFFFF` | `#202C33` |
+| `--bubble-meta` | `#667781` | `#8696A0` |
+| `--unread` | `#25D366` | `#00A884` |
+| `--tick` (read receipts) | `#53BDEB` | `#53BDEB` |
+| `--success` | `#008069` | `#00A884` |
+| `--warning` | `#D97706` | `#FBBF24` |
+| `--error` | `#EA0038` | `#F15C6D` |
+| `--info` | `#027EB5` | `#53BDEB` |
 
-Contrast targets: body text ≥ 7:1, secondary ≥ 4.5:1, interactive borders ≥ 3:1, focus ring 2 px `--primary`
-with 2 px offset. Every token pair is checked in `tests/unit/design-tokens.test.ts` (contrast math).
+Chain surfaces exactly as WhatsApp Web does: page `#D1D7DB` (dark `#0C1317`) → a 38 px `#00A884` top strip
+(`#111B21` in dark) → white app panes with a 10 px rounded top-left corner.
+
+Contrast targets: body text ≥ 4.5:1, secondary ≥ 4.5:1, interactive borders ≥ 3:1, focus ring 2 px `--primary`
+with 2 px offset. WhatsApp's own pairings are used unchanged where they pass: `#111B21` on `#D9FDD3` (13.5:1),
+`#667781` on `#FFFFFF` (4.9:1) and `#E9EDEF` on `#005C4B` (8.1:1). WhatsApp's own list timestamps (`#8696A0` at 12 px) reach only 2.6:1 on white, so list
+timestamps and previews use `--text-secondary` (`#667781`, 4.9:1) instead while keeping the same size, colour family
+and placement.
 
 ## 3. Typography
 
-System UI stack with a variable fallback: `ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-Arial, "Noto Sans", sans-serif` — no webfont request, so no layout shift and no third-party font licence.
+Same stack WhatsApp Web requests, with no webfont download: `-apple-system, BlinkMacSystemFont, "Segoe UI",
+Helvetica, "Helvetica Neue", Arial, "Noto Sans", sans-serif`. Base size 14.2 px / 1.45, exactly as the product.
 
 | Role | Size / line-height / weight | Use |
 | --- | --- | --- |
-| Display | 32/40, 650 | Landing, empty-state headlines |
-| Page title | 22/30, 620 | Page headers |
-| Section heading | 16/24, 600 | Pane and settings section titles |
-| Body | 14.5/22, 400 | Messages, rows |
-| Secondary | 13/20, 400 | Descriptions, previews |
-| Caption | 12/16, 450 | Timestamps, badges |
-| Metadata | 11/16, 500, tabular-nums | Receipts, counters |
-| Button | 14/20, 570 | Actions |
+| Hero | 26–32/1.2, 400 | Entry screen and empty-state headlines |
+| App bar title | 16/22, 500 | Chat and page headers |
+| List title | 17/22, 400 | Conversation, call and settings rows |
+| List subtitle | 14/20, 400 | Previews, statuses |
+| Message body | 14.2/19, 400 | Bubbles |
+| Sender name (group) | 13/19, 500 | Coloured per participant |
+| Message meta | 11/15, 400 tabular | Time + ticks, inside the bubble |
+| Section label | 14/20, 400 | `--primary` grouped-list headings |
 
 ## 4. Spacing, radius, elevation, motion
 
 * Space scale: `0,1,2,3,4,6,8,10,12,16,20,24,32` (×0.25 rem). Layout gutters 16/24/32.
-* Radius: `xs 6`, `sm 8`, `md 12`, `lg 16`, `xl 20`, `full 9999`. Bubbles use `lg` with a 4 px corner on the
-  sender side; inputs `md`; sheets `xl` top corners.
-* Elevation: `e1` hairline border (inline cards), `e2` `0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.06)`
-  (menus), `e3` `0 8px 32px rgba(0,0,0,.14)` (dialogs), `e4` `0 16px 48px rgba(0,0,0,.22)` (sheets, floating
-  call bar). Dark mode uses larger spreads and lower opacity.
+* Radius: `xs 4`, `sm 6`, `md 8`, `lg 12`, `xl 16`, `full 9999`. **Bubbles are 7.5 px** with a 0 px corner on the
+  sender side plus an 8 × 13 px CSS triangle tail, drawn only on the *last* bubble of a sender's run. Inputs are
+  8 px; buttons, chips, avatars and rail buttons are fully round; the entry card is 22 px.
+* Elevation: bubbles and chips use WhatsApp's own `0 1px 0.5px rgba(11,20,26,.13)`; menus/dialogs step up through
+  `e3`/`e4`. Dark mode raises the alpha instead of adding a light border.
 * Motion: 120 ms `ease-out` for hover/press, 180 ms for menus/popovers, 240 ms for sheets. `prefers-reduced-motion`
   collapses all transitions to 0 ms (and disables the status progress animation, which becomes an instant step).
 
@@ -117,9 +127,9 @@ restored, `role="dialog" aria-modal="true"`.
 
 | Layout | File | Structure |
 | --- | --- | --- |
-| **Auth** | `app/(auth)/layout.tsx` | Centered card on a two-tone brand panel; hides brand panel < 900 px; footer with legal links |
+| **Auth / entry** | `app/(auth)/layout.tsx` | Cream `#FCF5EB` page, white 22 px card: "Scan to log in" steps + 284 px QR (a real single-use pairing URL), stay-logged-in, phone-number route; the card's right column carries the illustration ≥ 768 px |
 | **Onboarding** | `app/(onboarding)/layout.tsx` | Centered 560 px column, step progress, skip/back, no rail |
-| **Main app** | `app/(app)/layout.tsx` + `AppShell` | Rail (64 px) + content sidebar (360–400 px, resizable 320–460) + workspace. Rail collapses to bottom bar < 768 px; sidebar becomes the full view when no conversation is selected |
+| **Main app** | `app/(app)/layout.tsx` + `AppShell` | `#D1D7DB` page → 38 px `#00A884` strip → white 64 px icon rail (Chats, Status, Channels, Communities, Calls, Contacts; theme, settings, avatar at the foot) → list pane 360–420 px → chat pane. Rail collapses to a bottom bar < 768 px |
 | **Conversation** | `app/(app)/chat/[conversationId]/layout.tsx` | Workspace with sticky header, virtualised list, composer; `info`/`media`/`search` open as a right-side panel ≥ 1280 px, otherwise a full-screen sheet |
 | **Settings** | `app/(app)/settings/layout.tsx` | Secondary sidebar of setting groups + content column; single column < 900 px with a back link |
 | **Viewer** | `app/(app)/media/viewer/[mediaId]/layout.tsx`, status viewer | Full-bleed dark canvas, no rail, Escape/arrow keys, next/prev |
