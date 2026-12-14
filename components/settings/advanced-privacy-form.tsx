@@ -29,7 +29,7 @@ export function AdvancedPrivacyForm({ privacy, sendOnEnter }: { privacy: Privacy
   }
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="space-y-4 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <div>
         <p className="mb-1 text-[12.5px] text-[var(--text-secondary)]">Default disappearing messages</p>
         <Segmented

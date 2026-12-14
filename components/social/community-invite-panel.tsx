@@ -33,7 +33,7 @@ export function CommunityInvitePanel({ communityId, canInvite }: { communityId: 
     <div className="space-y-3">
       <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search people by name or email" aria-label="Search people" />
       {q && users.length === 0 ? <EmptyState title="No matches" description="Nobody matches that search." /> : null}
-      <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
         {users.map((user) => (
           <li key={user.id} className="flex items-center gap-3 px-4 py-2.5">
             <span className="min-w-0 flex-1 truncate text-[13.5px]">{user.name}</span>

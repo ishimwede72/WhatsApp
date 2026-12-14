@@ -13,7 +13,7 @@ export function CommunityPollCreator({ communityId }: { communityId: string }) {
   const cleaned = options.map((o) => o.trim()).filter(Boolean)
 
   return (
-    <div className="space-y-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="space-y-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <p className="text-[13.5px] font-medium">Create a poll</p>
       <FormField label="Question" htmlFor="poll-question"><Input id="poll-question" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={200} /></FormField>
       {options.map((option, index) => (

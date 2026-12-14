@@ -15,7 +15,7 @@ import {
 import { api } from '@/lib/api/client'
 import { cn } from '@/lib/utils/cn'
 import { relativeTime } from '@/lib/utils/time'
-import { Avatar, EmptyState, ListSkeleton, SearchField, Badge } from '@/components/ui'
+import { Avatar, EmptyState, ListSkeleton, SearchField } from '@/components/ui'
 import { DropdownMenu } from '@/components/ui'
 import { useSession } from '@/stores/session'
 import { peekSocket } from '@/lib/socket-client'
@@ -155,13 +155,17 @@ export function ChatSidebar({
   const mobileChat = pathname?.startsWith('/app/chat/')
   return (
     <div className={cn('flex h-full min-h-0 flex-col', mobileChat ? 'hidden lg:flex' : 'flex')}>
-      <header className="flex items-center justify-between gap-2 px-4 pb-2 pt-3">
-        <div className="flex items-center gap-2">
-          <h1 className="text-[18px] font-semibold tracking-tight">Chats</h1>
-          {totalUnread > 0 ? <Badge tone="primary">{totalUnread}</Badge> : null}
+      <header className="flex h-[59px] shrink-0 items-center justify-between gap-2 bg-[var(--surface)] px-4 dark:bg-[#111b21]">
+        <div className="flex min-w-0 items-center gap-2">
+          <h1 className="truncate text-[16px] font-medium text-[var(--text)]">Chats</h1>
+          {totalUnread > 0 ? (
+            <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-[var(--unread)] px-1.5 text-[11px] font-semibold text-white">
+              {totalUnread > 99 ? '99+' : totalUnread}
+            </span>
+          ) : null}
           {!connected ? <span className="text-[11px] text-[var(--warning)]">offline</span> : null}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 text-[var(--text-secondary)]">
           <DropdownMenu
             label="New"
             items={[
@@ -184,21 +188,29 @@ export function ChatSidebar({
             ]}
             trigger={
               <button
-                aria-label="New chat or group"
-                className="grid h-9 w-9 place-items-center rounded-full bg-[var(--primary)] text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)]"
+                aria-label="New chat"
+                className="grid h-10 w-10 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--divider)] dark:hover:bg-[#202c33]"
               >
-                <Plus className="h-[18px] w-[18px]" />
+                <MessageSquarePlus className="h-[21px] w-[21px]" />
               </button>
             }
           />
         </div>
       </header>
 
-      <div className="px-3 pb-2">
-        <SearchField value={query} onChange={setQuery} placeholder="Search chats" />
+      <div className="shrink-0 bg-[var(--surface)] px-3 pb-2 pt-1 dark:bg-[#111b21]">
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder={filter === 'unread' ? 'Search unread chats' : 'Search or start a new chat'}
+        />
       </div>
 
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar px-3 pb-2" role="tablist" aria-label="Chat filters">
+      <div
+        className="flex shrink-0 gap-2 overflow-x-auto no-scrollbar bg-[var(--surface)] px-3 pb-2.5 dark:bg-[#111b21]"
+        role="tablist"
+        aria-label="Chat filters"
+      >
         {FILTERS.map((f) => (
           <button
             key={f.key}
@@ -206,10 +218,10 @@ export function ChatSidebar({
             aria-selected={filter === f.key}
             onClick={() => setFilter(f.key)}
             className={cn(
-              'shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors',
+              'shrink-0 rounded-full px-3 py-[5px] text-[13px] transition-colors',
               filter === f.key
-                ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
-                : 'bg-[var(--divider)] text-[var(--text-secondary)] hover:text-[var(--text)]',
+                ? 'bg-[var(--primary-soft)] text-[var(--primary)] dark:bg-[#103529] dark:text-[#00a884]'
+                : 'bg-[var(--divider)] text-[var(--text-secondary)] hover:bg-[var(--border)] dark:bg-[#202c33] dark:hover:bg-[#2a3942]',
             )}
           >
             {f.label}
@@ -241,7 +253,7 @@ export function ChatSidebar({
             action={
               <Link
                 href="/app/chats/new"
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--primary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]"
               >
                 <Plus className="h-4 w-4" /> Start a chat
               </Link>
@@ -249,7 +261,7 @@ export function ChatSidebar({
           />
         ) : null}
 
-        <ul className="space-y-0.5 px-1.5" aria-label="Conversations">
+        <ul className="bg-[var(--surface)]" aria-label="Conversations">
           {filtered.map((c) => {
             const active = c.id === activeId
             const typingName = typing[c.id]
@@ -259,8 +271,10 @@ export function ChatSidebar({
                   href={`/app/chat/${c.id}`}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-3 rounded-[var(--radius-md)] px-2.5 transition-colors',
-                    active ? 'bg-[var(--primary-soft)]' : 'hover:bg-[var(--divider)]',
+                    'flex items-center gap-3 px-3 transition-colors',
+                    active
+                      ? 'bg-[var(--divider)] dark:bg-[#2a3942]'
+                      : 'hover:bg-[var(--divider)] dark:hover:bg-[#202c33]',
                   )}
                   style={{ paddingTop: 'var(--row-pad, 0.625rem)', paddingBottom: 'var(--row-pad, 0.625rem)' }}
                 >
@@ -270,36 +284,37 @@ export function ChatSidebar({
                     size="md"
                     presence={c.type === 'direct' ? (c.presence ?? 'offline') : undefined}
                   />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 border-b border-[var(--divider)] pb-[var(--row-pad,0.625rem)] dark:border-[#222d34]"
+                       style={{ marginBottom: 'calc(-1 * var(--row-pad, 0.625rem))' }}>
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="truncate text-[14px] font-semibold text-[var(--text)]">{c.title}</span>
+                      <span className="truncate text-[16px] text-[var(--text)]">{c.title}</span>
                       <span
                         className={cn(
-                          'shrink-0 text-[11px] tabular-nums',
-                          c.unreadCount ? 'font-semibold text-[var(--primary)]' : 'text-[var(--muted)]',
+                          'shrink-0 text-[12px] tabular-nums',
+                          c.unreadCount ? 'font-medium text-[var(--unread)] dark:text-[#00a884]' : 'text-[var(--text-muted)]',
                         )}
                       >
                         {c.lastMessageAt ? relativeTime(c.lastMessageAt) : ''}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="mt-0.5 flex items-center gap-1">
                       {typingName ? (
-                        <span className="truncate text-[12.5px] italic text-[var(--primary)]">{typingName} is typing…</span>
+                        <span className="truncate text-[13.5px] italic text-[var(--primary)] dark:text-[#00a884]">{typingName} is typing…</span>
                       ) : (
-                        <span className="flex min-w-0 flex-1 items-center gap-1 text-[12.5px] text-[var(--text-secondary)]">
-                          {c.isMuted ? <BellOff className="h-3 w-3 shrink-0" aria-label="muted" /> : null}
+                        <span className="flex min-w-0 flex-1 items-center gap-1 text-[13.5px] text-[var(--text-secondary)]">
+                          {c.isMuted ? <BellOff className="h-[15px] w-[15px] shrink-0" aria-label="muted" /> : null}
                           <span className="truncate">{c.lastMessagePreview ?? 'No messages yet'}</span>
                         </span>
                       )}
                       <span className="ml-auto flex shrink-0 items-center gap-1">
-                        {c.isPinned ? <Pin className="h-3 w-3 text-[var(--muted)]" aria-label="pinned" /> : null}
-                        {c.isFavorite ? <Star className="h-3 w-3 text-[var(--accent)]" aria-label="favourite" /> : null}
+                        {c.isPinned ? <Pin className="h-[15px] w-[15px] text-[var(--text-muted)]" aria-label="pinned" /> : null}
+                        {c.isFavorite ? <Star className="h-[15px] w-[15px] text-[var(--text-muted)]" aria-label="favourite" /> : null}
                         {c.unreadCount ? (
-                          <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--primary)] px-1 text-[10.5px] font-bold text-[var(--primary-contrast)]">
+                          <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-[var(--unread)] px-1.5 text-[11px] font-semibold text-white dark:bg-[#00a884] dark:text-[#111b21]">
                             {c.unreadCount > 99 ? '99+' : c.unreadCount}
                           </span>
                         ) : (
-                          <CheckCheck className="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden />
+                          <CheckCheck className="h-[15px] w-[15px] text-[var(--tick)]" aria-hidden />
                         )}
                       </span>
                     </div>

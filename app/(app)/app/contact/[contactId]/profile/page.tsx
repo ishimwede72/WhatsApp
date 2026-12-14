@@ -18,7 +18,7 @@ export default async function ContactProfilePage({ params }: { params: Promise<{
   return (
     <Page title={`${contact.name} · profile`} back={{ href: `/app/contact/${contactId}`, label: contact.name }}>
       <div className="space-y-4">
-        <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div className="flex items-center gap-3 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
           <Avatar name={profile.name} src={profile.avatarUrl} size="lg" presence={profile.presence as 'online' | 'away' | 'offline'} />
           <div>
             <p className="text-[15px] font-semibold">{profile.name}</p>

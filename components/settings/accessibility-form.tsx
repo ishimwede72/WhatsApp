@@ -27,7 +27,7 @@ export function AccessibilityForm({ preferences }: { preferences: Preferences })
   }
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+    <div className="space-y-4 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4 py-3">
       <Switch label="Reduce motion" description="Disables pop and slide animations" checked={reducedMotion} onChange={setReducedMotion} />
       <div>
         <p className="mb-1 text-[12.5px] text-[var(--text-secondary)]">Text size</p>

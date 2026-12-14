@@ -47,7 +47,7 @@ export function ContactImportForm() {
         </Button>
       </div>
       {result ? (
-        <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <div className="overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           <p className="border-b border-[var(--divider)] px-4 py-2 text-[12.5px] font-medium">
             {result.dryRun ? 'Dry run — nothing saved yet' : `Imported ${result.imported} contacts`}
           </p>

@@ -16,7 +16,7 @@ export default async function DiscoverChannelsPage({ searchParams }: { searchPar
       <div className="space-y-4">
         <form action="/app/channels/discover" className="flex gap-2">
           <input name="q" defaultValue={q ?? ''} placeholder="Search channels" aria-label="Search channels" className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[13.5px]" />
-          <button type="submit" className="rounded-[var(--radius-md)] bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Search</button>
+          <button type="submit" className="rounded-full bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Search</button>
         </form>
         {channels.length === 0 ? (
           <EmptyState title="No channels match" description="Try a different word, or create the channel yourself." action={<Link className="text-[13px] font-semibold text-[var(--primary)]" href="/app/channels/create">Create a channel</Link>} />

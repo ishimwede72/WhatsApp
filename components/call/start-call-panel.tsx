@@ -55,7 +55,7 @@ export function StartCallPanel({
       {filtered.length === 0 ? (
         <EmptyState title="No contacts" description="Add contacts first to call them quickly." />
       ) : (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {filtered.map((contact) => {
             const active = selected.includes(contact.userId)
             return (

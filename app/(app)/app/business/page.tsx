@@ -15,7 +15,7 @@ export default async function BusinessPage() {
     <Page
       title="Business"
       description="Catalog and profile for business accounts"
-      action={<Link className="rounded-[var(--radius-md)] bg-[var(--primary)] px-3 py-2 text-[12.5px] font-semibold text-[var(--primary-contrast)]" href="/app/business/profile/edit">{profile ? 'Edit' : 'Set up'}</Link>}
+      action={<Link className="rounded-full bg-[var(--primary)] px-3 py-2 text-[12.5px] font-semibold text-[var(--primary-contrast)]" href="/app/business/profile/edit">{profile ? 'Edit' : 'Set up'}</Link>}
     >
       <div className="space-y-4">
         {!profile ? (

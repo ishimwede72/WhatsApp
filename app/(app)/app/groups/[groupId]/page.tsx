@@ -40,7 +40,7 @@ export default async function GroupDetailPage({ params }: { params: Promise<{ gr
       />
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link href={`/app/chat/${group.conversationId}`} className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--primary)] px-3 py-2 text-[13px] font-semibold text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)]">
+        <Link href={`/app/chat/${group.conversationId}`} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-2 text-[13px] font-semibold text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)]">
           <MessageSquare className="h-4 w-4" aria-hidden /> Open chat
         </Link>
         {canManage ? (

@@ -17,7 +17,7 @@ export default async function DiscoverCommunitiesPage({ searchParams }: { search
       <div className="space-y-4">
         <form action="/app/communities/discover" className="flex gap-2">
           <input name="q" defaultValue={q ?? ''} placeholder="Search communities" aria-label="Search communities" className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[13.5px]" />
-          <button type="submit" className="rounded-[var(--radius-md)] bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Search</button>
+          <button type="submit" className="rounded-full bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Search</button>
         </form>
         {communities.length === 0 ? (
           <EmptyState title="Nothing to join" description="No public communities match. You can create your own." />

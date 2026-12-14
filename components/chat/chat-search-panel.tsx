@@ -42,7 +42,7 @@ export function ChatSearchPanel() {
       ) : items.length === 0 ? (
         <EmptyState title="No chats matched" description={`Nothing in your list matches “${q}”.`} />
       ) : (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {items.map((chat) => (
             <li key={chat.id}>
               <Link href={`/app/chat/${chat.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[var(--divider)]">

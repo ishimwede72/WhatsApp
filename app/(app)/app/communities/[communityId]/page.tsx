@@ -32,7 +32,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ comm
   return (
     <Page title={community.name} description={`${community.memberCount} members · ${community.groupCount} groups`} back={{ href: '/app/communities', label: 'communities' }}>
       <div className="space-y-4">
-        <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div className="flex items-center gap-3 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
           <Avatar name={community.name} src={community.avatarUrl} size="lg" />
           <div className="min-w-0 flex-1">
             <p className="text-[15px] font-semibold">{community.name}</p>

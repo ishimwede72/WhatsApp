@@ -18,7 +18,7 @@ export default async function ProfilePage() {
   return (
     <Page title="Profile" description="How you appear to other people" action={<Link className="text-[12.5px] font-semibold text-[var(--primary)]" href="/app/profile/edit">Edit</Link>}>
       <div className="space-y-4">
-        <div className="flex flex-col items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] py-6">
+        <div className="flex flex-col items-center gap-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] py-6">
           <Avatar name={auth.user.name} src={profile?.avatarUrl ?? null} size="xl" presence={(profile?.presence as 'online' | 'away' | 'offline') ?? 'online'} />
           <p className="text-[17px] font-semibold">{auth.user.name}</p>
           <p className="text-[12.5px] text-[var(--text-secondary)]">{auth.user.about ?? 'Add an about line'}</p>

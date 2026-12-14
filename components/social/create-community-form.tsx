@@ -35,7 +35,7 @@ export function CreateCommunityForm() {
       <FormField label="Description" htmlFor="description" hint="What is this community about?">
         <Textarea id="description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} rows={3} />
       </FormField>
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4">
         <Switch label="Public community" description="Anyone can find and join. Private needs an invite." checked={isPublic} onChange={setIsPublic} />
       </div>
       <FieldError>{error}</FieldError>

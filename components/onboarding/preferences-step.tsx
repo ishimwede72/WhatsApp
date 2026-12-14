@@ -43,7 +43,7 @@ export function OnboardingPreferencesStep({ preferences, privacy }: { preference
           ]}
         />
       </div>
-      <div className="divide-y divide-[var(--divider)] rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4">
+      <div className="divide-y divide-[var(--divider)] rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4">
         <Switch label="Send with Enter" description="Shift+Enter adds a new line" checked={sendOnEnter} onChange={setSendOnEnter} />
         <Switch label="Read receipts" description="Turning this off also hides other people's receipts" checked={readReceipts} onChange={setReadReceipts} />
       </div>

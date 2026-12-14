@@ -33,7 +33,7 @@ export function CommunityPollList({
       {state.map((poll) => {
         const total = poll.votes.reduce((sum, v) => sum + v.count, 0)
         return (
-          <li key={poll.id} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+          <li key={poll.id} className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
             <p className="text-[14px] font-semibold">{poll.question}</p>
             <div className="mt-2 space-y-1.5">
               {poll.options.map((option, index) => {

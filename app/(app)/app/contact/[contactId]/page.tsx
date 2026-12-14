@@ -20,7 +20,7 @@ export default async function ContactPage({ params }: { params: Promise<{ contac
   return (
     <Page title={contact.name} description={profile.about ?? undefined} back={{ href: '/app/contacts', label: 'contacts' }}>
       <div className="space-y-4">
-        <div className="flex flex-col items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] py-6">
+        <div className="flex flex-col items-center gap-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] py-6">
           <Avatar name={contact.name} src={profile.avatarUrl} size="xl" presence={profile.presence as 'online' | 'away' | 'offline'} />
           <p className="text-[16px] font-semibold">{contact.name}</p>
           <p className="text-[12.5px] text-[var(--text-secondary)]">{profile.about ?? 'No about text'}</p>

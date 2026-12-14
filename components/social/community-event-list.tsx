@@ -31,7 +31,7 @@ export function CommunityEventList({
   return (
     <ul className="space-y-2">
       {state.map((event) => (
-        <li key={event.id} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <li key={event.id} className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
           <p className="text-[14px] font-semibold">{event.title}</p>
           {event.description ? <p className="mt-1 text-[12.5px] text-[var(--text-secondary)]">{event.description}</p> : null}
           <p className="mt-1 text-[11.5px] text-[var(--muted)]">

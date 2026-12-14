@@ -71,7 +71,7 @@ export function UploadButton({
         <Paperclip className="h-[19px] w-[19px]" />
       </button>
       {queue.length ? (
-        <div className="fixed bottom-24 left-1/2 z-40 w-full max-w-sm -translate-x-1/2 space-y-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-e3">
+        <div className="fixed bottom-24 left-1/2 z-40 w-full max-w-sm -translate-x-1/2 space-y-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-3 shadow-e3">
           {queue.map((q) => (
             <div key={q.file.name} className="space-y-1">
               <div className="flex items-center justify-between gap-2 text-[12px]">

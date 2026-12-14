@@ -69,7 +69,7 @@ export function GroupSettingsForm({
         ) : null}
       </form>
 
-      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <div className="overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
         <Link href={`/app/groups/${groupId}/permissions`} className="flex items-center gap-2 px-4 py-3 text-[13.5px] font-medium hover:bg-[var(--divider)]">
           <ShieldCheck className="h-4 w-4 text-[var(--primary)]" aria-hidden /> Who can do what
         </Link>

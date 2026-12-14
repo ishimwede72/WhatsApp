@@ -418,7 +418,7 @@ export function ConversationWorkspace({
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* ------------------------------------------------------------ header */}
-      <header className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+      <header className="flex h-[59px] shrink-0 items-center gap-2 bg-[var(--header)] px-3 dark:bg-[#202c33]">
         <Link
           href="/app/chats"
           aria-label="Back to chats"
@@ -426,40 +426,40 @@ export function ConversationWorkspace({
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <Link href={`/app/chat/${conversationId}/info`} className="flex min-w-0 flex-1 items-center gap-2.5">
+        <Link href={`/app/chat/${conversationId}/info`} className="flex min-w-0 flex-1 items-center gap-3">
           <Avatar name={title} src={avatarUrl} size="sm" presence={presence ?? undefined} />
           <span className="min-w-0">
-            <span className="flex items-center gap-1.5 truncate text-[14.5px] font-semibold text-[var(--text)]">
+            <span className="flex items-center gap-1.5 truncate text-[16px] text-[var(--text)]">
               {title}
               {isGroup ? <Users2 /> : null}
             </span>
-            <span className="block truncate text-[11.5px] text-[var(--text-secondary)]">
-              {typingUser ? <span className="text-[var(--primary)]">{typingUser} is typing…</span> : subtitle}
+            <span className="block truncate text-[13px] text-[var(--text-secondary)]">
+              {typingUser ? <span className="text-[var(--primary)] dark:text-[#00a884]">{typingUser} is typing…</span> : subtitle}
             </span>
           </span>
         </Link>
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-0.5 text-[var(--text-secondary)]">
           <IconButton
             label="Search in chat"
             size="icon-sm"
             onClick={() => setSearchOpen((v) => !v)}
             aria-pressed={searchOpen}
           >
-            <Search className="h-[18px] w-[18px]" />
+            <Search className="h-[20px] w-[20px]" />
           </IconButton>
           <Link
             href={`/app/calls/new?conversationId=${conversationId}&type=voice`}
             aria-label="Voice call"
-            className="grid h-8 w-8 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--divider)]"
+            className="grid h-10 w-10 place-items-center rounded-full hover:bg-[var(--divider)] dark:hover:bg-[#374248]"
           >
-            <Phone className="h-[18px] w-[18px]" />
+            <Phone className="h-[20px] w-[20px]" />
           </Link>
           <Link
             href={`/app/calls/new?conversationId=${conversationId}&type=video`}
             aria-label="Video call"
-            className="grid h-8 w-8 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--divider)]"
+            className="grid h-10 w-10 place-items-center rounded-full hover:bg-[var(--divider)] dark:hover:bg-[#374248]"
           >
-            <Video className="h-[18px] w-[18px]" />
+            <Video className="h-[20px] w-[20px]" />
           </Link>
           <DropdownMenu
             label="Conversation options"
@@ -500,9 +500,9 @@ export function ConversationWorkspace({
             trigger={
               <button
                 aria-label="More conversation actions"
-                className="grid h-8 w-8 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--divider)]"
+                className="grid h-10 w-10 place-items-center rounded-full hover:bg-[var(--divider)] dark:hover:bg-[#374248]"
               >
-                <MoreVertical className="h-[18px] w-[18px]" />
+                <MoreVertical className="h-[20px] w-[20px]" />
               </button>
             }
           />
@@ -510,7 +510,7 @@ export function ConversationWorkspace({
       </header>
 
       {searchOpen ? (
-        <div className="flex items-center gap-2 border-b border-[var(--divider)] bg-[var(--surface)] px-3 py-2">
+        <div className="flex items-center gap-2 bg-[var(--header)] px-3 py-2 dark:bg-[#202c33]">
           <Search className="h-4 w-4 text-[var(--muted)]" aria-hidden />
           <input
             autoFocus
@@ -530,7 +530,7 @@ export function ConversationWorkspace({
       ) : null}
 
       {bannerMessage && showPinned ? (
-        <div className="flex items-start gap-2 border-b border-[var(--divider)] bg-[var(--primary-soft)]/60 px-3 py-2">
+        <div className="flex items-start gap-2 border-b border-[var(--divider)] bg-[var(--surface)] px-3 py-2 dark:bg-[#202c33]">
           <Pin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--primary)]" aria-hidden />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">Pinned message</p>
@@ -546,13 +546,13 @@ export function ConversationWorkspace({
       ) : null}
 
       {/* --------------------------------------------------------- messages */}
-      <div ref={listRef} className="chat-canvas min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-5" aria-live="polite">
+      <div ref={listRef} className="chat-canvas min-h-0 flex-1 overflow-y-auto px-[3.5%] py-3 sm:px-[4.5%]" aria-live="polite">
         {cursor ? (
           <div className="mb-3 text-center">
             <button
               onClick={loadOlder}
               disabled={loadingOlder}
-              className="rounded-full bg-[var(--surface)] px-3 py-1 text-[11.5px] font-medium text-[var(--text-secondary)] shadow-e2 disabled:opacity-60"
+              className="wa-chip px-3 py-1 text-[12.5px] text-[var(--text-secondary)] disabled:opacity-60"
             >
               {loadingOlder ? 'Loading…' : 'Load earlier messages'}
             </button>
@@ -560,7 +560,7 @@ export function ConversationWorkspace({
         ) : null}
 
         {visible.length === 0 ? (
-          <div className="mx-auto mt-10 max-w-sm rounded-[var(--radius-lg)] bg-[var(--surface)]/90 p-5 text-center shadow-e2">
+          <div className="wa-chip mx-auto mt-10 max-w-sm p-5 text-center">
             <p className="text-[13.5px] font-semibold">No messages yet</p>
             <p className="mt-1 text-[12.5px] text-[var(--text-secondary)]">
               Say hello — messages are stored in PostgreSQL and delivered in real time.
@@ -571,14 +571,15 @@ export function ConversationWorkspace({
         {grouped.map((group) => (
           <section key={group.label} className="mb-3">
             <div className="sticky top-0 z-[1] mb-2 flex justify-center">
-              <span className="rounded-full bg-[var(--surface)]/95 px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] shadow-e1">
+              <span className="wa-chip px-3 py-[5px] text-[12.5px] uppercase tracking-wide text-[var(--text-secondary)]">
                 {group.label}
               </span>
             </div>
-            <ul className="space-y-1">
-              {group.items.map((message) => (
+            <ul className="space-y-[3px]">
+              {group.items.map((message, index) => (
                 <MessageRow
                   key={message.id}
+                  tail={index === 0 || group.items[index - 1]?.sender?.id !== message.sender?.id}
                   message={message}
                   mine={message.sender?.id === currentUserId}
                   showSender={isGroup}
@@ -598,9 +599,9 @@ export function ConversationWorkspace({
       </div>
 
       {/* ---------------------------------------------------------- composer */}
-      <div className="border-t border-[var(--border)] bg-[var(--surface)] px-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-4">
+      <div className="shrink-0 bg-[var(--header)] px-2 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 sm:px-4 dark:bg-[#202c33]">
         {replyTo ? (
-          <div className="mb-2 flex items-start gap-2 rounded-[var(--radius-md)] border-l-2 border-[var(--primary)] bg-[var(--divider)] px-2.5 py-1.5">
+          <div className="mb-1.5 flex items-start gap-2 rounded-[7.5px] border-l-4 border-[var(--primary)] bg-[var(--surface)] px-2.5 py-1.5 dark:bg-[#111b21]">
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-semibold text-[var(--primary)]">
                 Replying to {replyTo.sender?.name ?? 'message'}
@@ -613,7 +614,7 @@ export function ConversationWorkspace({
           </div>
         ) : null}
 
-        <div className="flex items-end gap-1.5">
+        <div className="flex items-end gap-1.5 sm:gap-2">
           <UploadButton
             conversationId={conversationId}
             onSent={(message) => {
@@ -637,7 +638,7 @@ export function ConversationWorkspace({
             rows={1}
             placeholder={connected ? 'Type a message' : 'Reconnecting… messages will send when back online'}
             aria-label="Message"
-            className="max-h-32 min-h-10 flex-1 resize-none rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--chat-bg)] px-3.5 py-2.5 text-[14px] leading-snug outline-none focus:border-[var(--primary)]"
+            className="max-h-40 min-h-[42px] flex-1 resize-none rounded-lg bg-[var(--surface)] px-3.5 py-[9px] text-[15px] leading-snug text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] dark:bg-[#2a3942]"
           />
           <div className="hidden items-center sm:flex">
             {QUICK_EMOJI.slice(0, 3).map((emoji) => (
@@ -645,7 +646,7 @@ export function ConversationWorkspace({
                 key={emoji}
                 onClick={() => setDraft((d) => d + emoji)}
                 aria-label={`Insert ${emoji}`}
-                className="grid h-9 w-9 place-items-center rounded-full text-[16px] hover:bg-[var(--divider)]"
+                className="grid h-10 w-10 place-items-center rounded-full text-[19px] hover:bg-[var(--divider)] dark:hover:bg-[#374248]"
               >
                 {emoji}
               </button>
@@ -655,13 +656,13 @@ export function ConversationWorkspace({
             onClick={() => void send()}
             disabled={!draft.trim()}
             aria-label="Send message"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--primary)] text-[var(--primary-contrast)] transition-opacity disabled:opacity-40"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--divider)] disabled:opacity-40 dark:hover:bg-[#374248]"
           >
-            <Send className="h-[18px] w-[18px]" />
+            <Send className="h-[22px] w-[22px]" />
           </button>
         </div>
-        <p className="mt-1 px-1 text-[10.5px] text-[var(--muted)]">
-          Enter to send · Shift+Enter for a new line · <kbd className="rounded bg-[var(--divider)] px-1">Esc</kbd> cancels reply
+        <p className="mt-1 hidden px-2 text-[10.5px] text-[var(--text-muted)] sm:block">
+          Enter to send · Shift+Enter for a new line · <kbd className="rounded bg-[var(--divider)] px-1 dark:bg-[#374248]">Esc</kbd> cancels reply
         </p>
       </div>
     </div>
@@ -678,6 +679,7 @@ function Users2() {
 
 function MessageRow({
   message,
+  tail,
   mine,
   showSender,
   onReply,
@@ -689,6 +691,7 @@ function MessageRow({
   canEdit,
 }: {
   message: Pending
+  tail: boolean
   mine: boolean
   showSender: boolean
   onReply: () => void
@@ -706,9 +709,7 @@ function MessageRow({
   if (system) {
     return (
       <li className="flex justify-center py-1">
-        <span className="rounded-full bg-[var(--surface)]/85 px-3 py-1 text-[11.5px] text-[var(--text-secondary)] shadow-e1">
-          {message.content}
-        </span>
+        <span className="wa-chip px-3 py-1 text-[12.5px] text-[var(--text-secondary)]">{message.content}</span>
       </li>
     )
   }
@@ -729,19 +730,20 @@ function MessageRow({
       <div className={cn('relative max-w-[min(78%,560px)]', mine ? 'items-end' : 'items-start')}>
         <div
           className={cn(
-            'rounded-[var(--radius-lg)] px-3 py-2 shadow-e2',
-            mine ? 'rounded-br-[5px] bg-[var(--bubble-out)]' : 'rounded-bl-[5px] bg-[var(--bubble-in)]',
+            'wa-bubble px-[9px] pb-[6px] pt-[6px]',
+            mine ? 'wa-bubble-out' : 'wa-bubble-in',
+            tail && (mine ? 'wa-tail' : 'wa-tail'),
             message.failed && 'ring-1 ring-[var(--error)]',
           )}
         >
           {!mine && showSender ? (
-            <p className="mb-0.5 text-[11.5px] font-semibold text-[var(--primary)]">{message.sender?.name}</p>
+            <p className="mb-[2px] text-[13px] font-medium text-[var(--primary)] dark:text-[#53bdeb]">{message.sender?.name}</p>
           ) : null}
 
           {message.replyTo ? (
-            <div className="mb-1.5 rounded-[var(--radius-sm)] border-l-2 border-[var(--primary)] bg-black/5 px-2 py-1 dark:bg-white/5">
-              <p className="text-[10.5px] font-semibold text-[var(--primary)]">{message.replyTo.senderName}</p>
-              <p className="truncate text-[11.5px] text-[var(--text-secondary)]">{message.replyTo.content ?? 'Attachment'}</p>
+            <div className="mb-1 overflow-hidden rounded-[6px] border-l-4 border-[var(--primary)] bg-black/[0.06] px-2 py-1 dark:border-[#06cf9c] dark:bg-white/[0.07]">
+              <p className="text-[12.5px] font-medium text-[var(--primary)] dark:text-[#06cf9c]">{message.replyTo.senderName}</p>
+              <p className="truncate text-[13px] text-[var(--bubble-meta)]">{message.replyTo.content ?? 'Attachment'}</p>
             </div>
           ) : null}
 
@@ -775,33 +777,33 @@ function MessageRow({
           ) : null}
 
           {message.deleted ? (
-            <p className="text-[12.5px] italic text-[var(--muted)]">This message was deleted</p>
+            <p className="text-[14px] italic text-[var(--bubble-meta)]">This message was deleted</p>
           ) : message.content ? (
-            <p className="whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-[var(--text)]">
+            <p className="whitespace-pre-wrap break-words text-[14.2px] leading-[19px] text-[var(--bubble-text)]">
               {message.content}
             </p>
           ) : null}
 
-          <div className={cn('mt-0.5 flex items-center gap-1', mine ? 'justify-end' : 'justify-start')}>
-            {message.editedAt ? <span className="text-[10px] italic text-[var(--muted)]">edited</span> : null}
-            <time className="text-[10px] tabular-nums text-[var(--muted)]" dateTime={message.createdAt}>
+          <div className="float-right ml-2 mt-[3px] flex translate-y-[3px] items-center gap-1">
+            {message.editedAt ? <span className="text-[11px] text-[var(--bubble-meta)]">edited</span> : null}
+            {message.isPinned ? <Pin className="h-[13px] w-[13px] text-[var(--bubble-meta)]" aria-label="pinned" /> : null}
+            {message.isStarred ? <span className="text-[11px] text-[var(--bubble-meta)]" aria-label="starred">★</span> : null}
+            <time className="text-[11px] tabular-nums text-[var(--bubble-meta)]" dateTime={message.createdAt}>
               {clockTime(message.createdAt)}
             </time>
             {mine ? (
               message.pending ? (
-                <span className="text-[10px] text-[var(--muted)]">sending…</span>
+                <span className="text-[11px] text-[var(--bubble-meta)]">sending…</span>
               ) : message.failed ? (
-                <span className="text-[10px] font-medium text-[var(--error)]">failed</span>
+                <span className="text-[11px] font-medium text-[var(--error)]">failed</span>
               ) : message.readCount > 0 ? (
-                <CheckCheck className="h-3.5 w-3.5 text-[var(--info)]" aria-label="read" />
+                <CheckCheck className="h-[15px] w-[15px] text-[var(--tick)]" aria-label="read" />
               ) : message.deliveredCount > 0 ? (
-                <CheckCheck className="h-3.5 w-3.5 text-[var(--muted)]" aria-label="delivered" />
+                <CheckCheck className="h-[15px] w-[15px] text-[var(--bubble-meta)]" aria-label="delivered" />
               ) : (
-                <Check className="h-3.5 w-3.5 text-[var(--muted)]" aria-label="sent" />
+                <Check className="h-[15px] w-[15px] text-[var(--bubble-meta)]" aria-label="sent" />
               )
             ) : null}
-            {message.isPinned ? <Pin className="h-3 w-3 text-[var(--primary)]" aria-label="pinned" /> : null}
-            {message.isStarred ? <span className="text-[10px] text-[var(--accent)]">★</span> : null}
           </div>
         </div>
 
@@ -814,10 +816,10 @@ function MessageRow({
                 aria-pressed={r.reacted}
                 aria-label={`${r.emoji} ${r.count}`}
                 className={cn(
-                  'flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[11px] shadow-e1',
+                  'flex items-center gap-1 rounded-full border px-[7px] py-[1px] text-[12px] shadow-e1',
                   r.reacted
-                    ? 'border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]',
+                    ? 'border-transparent bg-[var(--bubble-out)] text-[var(--bubble-text)] dark:bg-[#005c4b] dark:text-[#e9edef]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] dark:border-[#222d34] dark:bg-[#202c33]',
                 )}
               >
                 <span aria-hidden>{r.emoji}</span>
@@ -831,7 +833,7 @@ function MessageRow({
         {hovered ? (
           <div
             className={cn(
-              'absolute -top-3 z-10 flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-1 py-0.5 shadow-e2',
+              'absolute -top-4 z-10 flex items-center gap-0.5 rounded-full bg-[var(--surface)] px-[3px] py-[3px] shadow-e2 dark:bg-[#233138]',
               mine ? 'right-1' : 'left-1',
             )}
           >

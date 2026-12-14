@@ -62,8 +62,8 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired?: b
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[24px] font-semibold tracking-tight">Sign in</h1>
-        <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
+        <h1 className="text-[26px] font-normal leading-tight text-[#111b21] sm:text-[28px]">Sign in</h1>
+        <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#3b4a54]">
           Use the email address or phone number on your account.
         </p>
       </div>
@@ -102,7 +102,7 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired?: b
       </form>
 
       {challenge ? (
-        <div className="space-y-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div className="space-y-3 rounded-lg bg-[#f7f8fa] p-4">
           <div>
             <h2 className="text-[14px] font-semibold">Two-step verification</h2>
             <p className="text-[12.5px] text-[var(--text-secondary)]">Enter your 6-digit PIN to finish signing in.</p>
@@ -123,7 +123,7 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired?: b
         </div>
       ) : null}
 
-      <p className="text-center text-[13px] text-[var(--text-secondary)]">
+      <p className="text-center text-[14px] text-[#3b4a54]">
         New here?{' '}
         <Link href="/auth/register" className="font-medium text-[var(--primary)] hover:underline">
           Create an account

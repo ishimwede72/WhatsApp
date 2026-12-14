@@ -37,7 +37,7 @@ export function ChannelMuteToggle({ channelId, muted, following }: { channelId: 
 
   return (
     <div className="space-y-3">
-      <div className="divide-y divide-[var(--divider)] rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4">
+      <div className="divide-y divide-[var(--divider)] rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4">
         <Switch label="Following" description="Get this channel in your updates list" checked={isFollowing} onChange={toggleFollow} />
         <Switch label="Mute notifications" description="Keep following but stay quiet" checked={isMuted} onChange={toggleMute} disabled={!isFollowing} />
       </div>

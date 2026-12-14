@@ -73,7 +73,7 @@ export function GroupPermissionsForm({
   return (
     <div className="space-y-3">
       {RULES.map((rule) => (
-        <div key={rule.key} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div key={rule.key} className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[13.5px] font-medium">{rule.label}</p>

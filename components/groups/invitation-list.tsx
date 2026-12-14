@@ -28,7 +28,7 @@ export function InvitationList({
   }
 
   return (
-    <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+    <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
       {invitations.map((invite) => (
         <li key={invite.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">

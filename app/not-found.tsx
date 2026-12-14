@@ -13,7 +13,7 @@ export default function NotFound() {
           The link may be old, or the chat, message or file may have been removed.
         </p>
         <div className="mt-5 flex justify-center gap-2">
-          <Link href="/app/chats" className="rounded-[var(--radius-md)] bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Back to chats</Link>
+          <Link href="/app/chats" className="rounded-full bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Back to chats</Link>
           <Link href="/app/search" className="rounded-[var(--radius-md)] border border-[var(--border)] px-4 py-2 text-[13px] font-semibold">Search</Link>
         </div>
       </div>

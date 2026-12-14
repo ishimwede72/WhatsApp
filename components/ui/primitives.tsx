@@ -197,7 +197,7 @@ export function ListSkeleton({ rows = 8 }: { rows?: number }) {
   return (
     <div className="space-y-1 p-2" aria-hidden>
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="flex items-center gap-3 rounded-[var(--radius-md)] p-2.5">
+        <div key={i} className="flex items-center gap-3 border-b border-[var(--divider)] p-2.5 last:border-b-0">
           <Skeleton className="h-11 w-11 shrink-0 rounded-full" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-3.5 w-1/3" />
@@ -224,12 +224,12 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center justify-center gap-3 px-6 py-14 text-center', className)}>
-      <div className="grid h-14 w-14 place-items-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)]">
+      <div className="grid h-14 w-14 place-items-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)] dark:bg-[#103529] dark:text-[#00a884]">
         {icon ?? <Inbox className="h-6 w-6" aria-hidden />}
       </div>
       <div className="max-w-sm">
-        <h3 className="text-[15px] font-semibold text-[var(--text)]">{title}</h3>
-        {description ? <p className="mt-1 text-[13px] text-[var(--text-secondary)]">{description}</p> : null}
+        <h3 className="text-[16px] font-medium text-[var(--text)]">{title}</h3>
+        {description ? <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">{description}</p> : null}
       </div>
       {action}
     </div>
@@ -282,7 +282,7 @@ export function OfflineBanner() {
 /* ------------------------------------------------------------------ Surface */
 export function Card({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]', className)}>
+    <div className={cn('rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]', className)}>
       {children}
     </div>
   )

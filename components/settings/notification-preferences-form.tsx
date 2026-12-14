@@ -28,7 +28,7 @@ export function NotificationPreferencesForm({
   }
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+    <div className="space-y-4 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4 py-3">
       <Switch label="Desktop alerts" description="Requires browser permission" checked={state.desktopEnabled} onChange={(v) => setState({ ...state, desktopEnabled: v })} />
       <Switch label="Group messages: mentions only" description="Only notify when someone writes @you" checked={state.groupMentionsOnly} onChange={(v) => setState({ ...state, groupMentionsOnly: v })} />
       <Switch label="Message sound" checked={state.messageSound} onChange={(v) => setState({ ...state, messageSound: v })} />

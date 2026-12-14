@@ -41,7 +41,7 @@ export function CategoryManager({ categories }: { categories: { id: string; name
         <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="New category name" aria-label="New category name" maxLength={60} />
         <Button onClick={add} loading={pending} disabled={!name.trim()}>Add</Button>
       </div>
-      <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
         {categories.map((category) => (
           <li key={category.id} className="flex items-center gap-3 px-4 py-2.5">
             <div className="min-w-0 flex-1">

@@ -24,7 +24,7 @@ export default async function ChannelPage({ params }: { params: Promise<{ channe
       action={channel.isOwner ? <Link className="text-[12.5px] font-semibold text-[var(--primary)]" href={`/app/channels/${channelId}/create-update`}>Post</Link> : null}
     >
       <div className="space-y-4">
-        <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div className="flex items-center gap-3 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
           <Avatar name={channel.name} src={channel.avatarUrl} size="lg" />
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 text-[15px] font-semibold">{channel.name}{channel.isVerified ? <Badge tone="info">verified</Badge> : null}</p>

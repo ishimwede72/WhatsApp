@@ -15,7 +15,7 @@ export default async function CommunitiesPage() {
     <Page
       title="Communities"
       description="Groups of groups with announcements"
-      action={<Link className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--primary)] px-3 py-2 text-[12.5px] font-semibold text-[var(--primary-contrast)]" href="/app/communities/create"><Plus className="h-4 w-4" aria-hidden /> Create</Link>}
+      action={<Link className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-2 text-[12.5px] font-semibold text-[var(--primary-contrast)]" href="/app/communities/create"><Plus className="h-4 w-4" aria-hidden /> Create</Link>}
     >
       <div className="space-y-4">
         <Panel title="Your communities">

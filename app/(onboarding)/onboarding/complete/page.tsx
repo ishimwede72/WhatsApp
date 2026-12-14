@@ -25,7 +25,7 @@ export default async function OnboardingCompletePage() {
           Settings.
         </Note>
       </div>
-      <Link href="/app/chats" className="mt-6 inline-flex rounded-[var(--radius-md)] bg-[var(--primary)] px-5 py-2.5 text-[13.5px] font-semibold text-[var(--primary-contrast)]">
+      <Link href="/app/chats" className="mt-6 inline-flex rounded-full bg-[var(--primary)] px-5 py-2.5 text-[13.5px] font-semibold text-[var(--primary-contrast)]">
         Open WhatsApp
       </Link>
     </div>

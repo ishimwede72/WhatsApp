@@ -23,7 +23,7 @@ export default async function WelcomePage() {
           <Link
             key={href}
             href={href}
-            className="group flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--primary)]"
+            className="group flex items-start gap-3 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--primary)]"
           >
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)]">
               <Icon className="h-4 w-4" aria-hidden />

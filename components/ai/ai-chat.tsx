@@ -50,7 +50,7 @@ export function AiChat({
           No provider ({provider}) is configured. Prompts are saved but answers will be an explicit notice.
         </p>
       ) : null}
-      <div className="min-h-[260px] space-y-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-3">
+      <div className="min-h-[260px] space-y-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-3">
         {messages.length === 0 ? (
           <p className="py-8 text-center text-[13px] text-[var(--text-secondary)]">Ask something to get started.</p>
         ) : (

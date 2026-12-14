@@ -33,7 +33,7 @@ export function InviteCodePanel({ groupId, code, canManage }: { groupId: string;
   }
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <p className="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">Invite code</p>
       <p className="mt-1 font-mono text-[20px] tracking-[0.2em]">{current ?? 'disabled'}</p>
       <div className="mt-3 flex flex-wrap gap-2">

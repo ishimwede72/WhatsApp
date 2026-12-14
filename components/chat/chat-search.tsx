@@ -42,7 +42,7 @@ export function ChatSearch({ conversationId }: { conversationId: string }) {
       {pending ? <Spinner label="Searching" /> : null}
       {results && results.length === 0 ? <EmptyState title="No matches" description="Try a shorter or different word." /> : null}
       {results && results.length > 0 ? (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {results.map((item) => (
             <li key={item.id}>
               <Link href={`/app/messages/${item.id}`} className="block px-4 py-3 hover:bg-[var(--divider)]">

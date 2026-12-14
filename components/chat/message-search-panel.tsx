@@ -50,7 +50,7 @@ export function MessageSearchPanel({ initialQuery }: { initialQuery: string }) {
       {pending ? <Spinner label="Searching" /> : null}
       {!pending && hits && hits.length === 0 ? <EmptyState title="No messages" description={`No message contains “${q}”.`} /> : null}
       {hits && hits.length > 0 ? (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {hits.map((hit) => (
             <li key={hit.id} className="px-4 py-2.5">
               <Link href={`/app/messages/${hit.id}`} className="block text-[13.5px]">{hit.content ?? 'Attachment'}</Link>

@@ -11,7 +11,7 @@ export function CommunityAnnouncementForm({ communityId }: { communityId: string
   const [pending, setPending] = useState(false)
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <Textarea value={content} onChange={(e) => setContent(e.target.value)} maxLength={2000} rows={3} placeholder="Write an announcement for every member…" aria-label="Announcement" />
       <Button
         className="mt-2"

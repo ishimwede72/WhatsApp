@@ -222,7 +222,7 @@ export function CallRoom({
 
   if (phase === 'idle' || phase === 'joining') {
     return (
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-6 text-center">
         <p className="text-[14px] font-semibold">{code ? `Room ${code}` : mode === 'video' ? 'Video call' : 'Voice call'}</p>
         <p className="mx-auto mt-1 max-w-sm text-[12.5px] text-[var(--text-secondary)]">
           Camera and microphone stay on your device. Only signalling data reaches the server.
@@ -237,7 +237,7 @@ export function CallRoom({
 
   if (phase === 'ended') {
     return (
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-6 text-center">
         <p className="text-[14px] font-semibold">Call ended</p>
         <p className="mt-1 text-[12.5px] text-[var(--text-secondary)]">Media tracks were stopped on this device.</p>
       </div>

@@ -14,7 +14,7 @@ export function CommunityEventCreator({ communityId }: { communityId: string }) 
   const [pending, setPending] = useState(false)
 
   return (
-    <div className="space-y-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="space-y-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <p className="text-[13.5px] font-medium">Create an event</p>
       <FormField label="Title" htmlFor="event-title"><Input id="event-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} /></FormField>
       <FormField label="Description" htmlFor="event-description"><Textarea id="event-description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} rows={2} /></FormField>

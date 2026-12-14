@@ -82,7 +82,7 @@ export function ProductForm({
           {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
         </Select>
       </FormField>
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4">
         <Switch label="Available" description="Hidden products stay in your catalog but are marked unavailable" checked={available} onChange={setAvailable} />
       </div>
       <FieldError>{error}</FieldError>

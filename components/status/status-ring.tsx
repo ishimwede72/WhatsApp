@@ -14,12 +14,12 @@ export function StatusRing({
   return (
     <span
       className={cn(
-        'inline-grid shrink-0 place-items-center rounded-full p-[2px]',
-        size === 'sm' ? 'h-11 w-11' : 'h-14 w-14',
-        viewed ? 'bg-[var(--border)]' : 'bg-[conic-gradient(var(--primary),var(--primary),var(--primary))]',
+        'inline-grid shrink-0 place-items-center rounded-full',
+        size === 'sm' ? 'h-[52px] w-[52px] p-[2px]' : 'h-[58px] w-[58px] p-[2.5px]',
+        viewed ? 'bg-[var(--border)] dark:bg-[#374248]' : 'bg-[#25d366]',
       )}
     >
-      <span className="grid h-full w-full place-items-center rounded-full bg-[var(--surface)] p-[2px]">{children}</span>
+      <span className="grid h-full w-full place-items-center rounded-full bg-[var(--surface)] p-[2.5px]">{children}</span>
     </span>
   )
 }

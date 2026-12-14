@@ -11,7 +11,7 @@ export function MediaAutodownloadForm({ initial }: { initial: Record<string, boo
   const [pending, setPending] = useState(false)
 
   return (
-    <div className="space-y-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+    <div className="space-y-3 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4 py-3">
       <p className="text-[13.5px] font-medium">Auto-download</p>
       <Switch label="Photos" checked={state.photos} onChange={(v) => setState({ ...state, photos: v })} />
       <Switch label="Videos" checked={state.videos} onChange={(v) => setState({ ...state, videos: v })} />

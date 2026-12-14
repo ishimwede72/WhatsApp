@@ -19,7 +19,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
       title="Contacts"
       description={`${contacts.length} contact${contacts.length === 1 ? '' : 's'}`}
       action={
-        <Link href="/app/contacts/new" className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--primary)] px-3 py-2 text-[12.5px] font-semibold text-[var(--primary-contrast)]">
+        <Link href="/app/contacts/new" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-2 text-[12.5px] font-semibold text-[var(--primary-contrast)]">
           <UserPlus className="h-4 w-4" aria-hidden /> Add
         </Link>
       }

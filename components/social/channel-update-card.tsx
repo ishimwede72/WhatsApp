@@ -70,7 +70,7 @@ export function ChannelUpdateCard({ channelId, update }: { channelId: string; up
   const totalVotes = (poll?.votes ?? []).reduce((sum, v) => sum + v.count, 0)
 
   return (
-    <article className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <article className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <header className="mb-2 flex items-center justify-between gap-2 text-[11.5px] text-[var(--muted)]">
         <span>{update.authorName ?? 'Channel'}</span>
         <span>{formatDateTime(update.createdAt)}</span>

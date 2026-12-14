@@ -15,7 +15,7 @@ export function CommunityGroupLinker({ communityId, options }: { communityId: st
   }
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <p className="mb-2 text-[13.5px] font-medium">Link one of your groups</p>
       <div className="flex flex-wrap gap-2">
         <Select value={groupId} onChange={(e) => setGroupId(e.target.value)} aria-label="Group to link" className="max-w-xs">

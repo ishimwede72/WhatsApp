@@ -14,7 +14,7 @@ export default async function BusinessProfilePage() {
   return (
     <Page title="Business profile" description="How customers see you" back={{ href: '/app/business', label: 'business' }} action={<Link className="text-[12.5px] font-semibold text-[var(--primary)]" href="/app/business/profile/edit">Edit</Link>}>
       <div className="space-y-4">
-        <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div className="flex items-center gap-3 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
           <Avatar name={profile?.name ?? auth.user.name} src={user?.avatarUrl ?? null} size="lg" />
           <div>
             <p className="text-[15px] font-semibold">{profile?.name ?? 'No business profile yet'}</p>

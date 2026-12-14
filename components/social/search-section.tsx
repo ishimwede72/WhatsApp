@@ -44,7 +44,7 @@ export function SearchSection({ slug, title, initialQuery }: { slug: string; tit
       <div className="space-y-4 bg-[var(--bg)]">
         <h1 className="text-[17px] font-semibold">{title}</h1>
         <form
-          className="space-y-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4"
+          className="space-y-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4"
           onSubmit={(event) => event.preventDefault()}
         >
           <p className="text-[13px] text-[var(--text-secondary)]">
@@ -107,7 +107,7 @@ export function SearchSection({ slug, title, initialQuery }: { slug: string; tit
       {pending ? <Spinner label="Searching" /> : null}
       {!pending && results && filtered.length === 0 ? <EmptyState title="No matches" description={`Nothing matched “${q}”.`} /> : null}
       {filtered.length > 0 ? (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {filtered.map((row) => (
             <li key={row.id}>
               <Link href={row.href ?? '#'} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[var(--divider)]">

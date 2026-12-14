@@ -27,7 +27,7 @@ export function SearchField({
       }}
       className={cn('relative', className)}
     >
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden />
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[var(--text-muted)]" aria-hidden />
       <input
         type="search"
         value={value}
@@ -35,7 +35,7 @@ export function SearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-9 w-full rounded-full border border-transparent bg-[var(--divider)] pl-9 pr-9 text-[13px] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:bg-[var(--surface)] focus:outline-none"
+        className="h-[35px] w-full rounded-lg border border-transparent bg-[var(--divider)] pl-10 pr-10 text-[15px] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:bg-[var(--surface)] focus:outline-none dark:bg-[#202c33] dark:focus:bg-[#2a3942]"
       />
       {value ? (
         <button

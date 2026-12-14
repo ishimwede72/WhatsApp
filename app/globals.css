@@ -19,76 +19,98 @@
   --color-divider: var(--divider);
   --color-bubble-in: var(--bubble-in);
   --color-bubble-out: var(--bubble-out);
+  --color-header: var(--header);
+  --color-cream: var(--cream);
+  --color-unread: var(--unread);
+  --color-tick: var(--tick);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
   --color-info: var(--info);
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
-  --shadow-e1: 0 1px 0 0 var(--border);
-  --shadow-e2: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.06);
-  --shadow-e3: 0 8px 32px rgb(0 0 0 / 0.14);
-  --shadow-e4: 0 16px 48px rgb(0 0 0 / 0.22);
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --shadow-e1: 0 1px 0.5px rgb(11 20 26 / 0.13), 0 1px 1px rgb(11 20 26 / 0.07);
+  --shadow-e2: 0 1px 0.5px rgb(11 20 26 / 0.13), 0 1px 2px rgb(11 20 26 / 0.1);
+  --shadow-e3: 0 3px 12px rgb(11 20 26 / 0.18);
+  --shadow-e4: 0 10px 32px rgb(11 20 26 / 0.28);
 }
 
 :root,
 .light {
-  --primary: #0e7a5f;
-  --primary-hover: #0b6650;
+  /* WhatsApp Web — light theme */
+  --primary: #008069;
+  --primary-hover: #017561;
   --primary-contrast: #ffffff;
-  --primary-soft: #e3f3ec;
-  --secondary: #127f86;
-  --accent: #d97706;
-  --bg: #f3f5f4;
+  --primary-soft: #e7fce3;
+  --secondary: #027eb5;
+  --accent: #8696a0;
+  --bg: #f0f2f5;
+  --cream: #fcf5eb;
   --sidebar: #ffffff;
-  --chat-bg: #edf1ef;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-  --text: #0f1b17;
-  --text-secondary: #4a5a54;
-  --text-muted: #6b7d75;
-  --border: #dce3e0;
-  --divider: #e8edeb;
+  --header: #f0f2f5;
+  --chat-bg: #efeae2;
+  --text: #111b21;
+  --text-secondary: #667781;
+  --text-muted: #8696a0;
+  --border: #e9edef;
+  --divider: #f0f2f5;
   --bubble-in: #ffffff;
-  --bubble-out: #d8f3e5;
-  --success: #15803d;
-  --warning: #b45309;
-  --error: #b91c1c;
-  --info: #1d4ed8;
-  --chat-pattern: radial-gradient(circle at 1px 1px, rgb(15 27 23 / 0.045) 1px, transparent 0);
+  --bubble-out: #d9fdd3;
+  --bubble-text: #111b21;
+  --bubble-meta: #667781;
+  --unread: #25d366;
+  --tick: #53bdeb;
+  --success: #008069;
+  --warning: #d97706;
+  --error: #ea0038;
+  --info: #027eb5;
+  --overlay: rgb(11 20 26 / 0.45);
+  --chat-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23ded3c3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='30' cy='36' r='7'/%3E%3Cpath d='M106 20v14M99 27h14'/%3E%3Cpath d='M172 46c-6-8-18-2-13 7 3 6 13 12 13 12s10-6 13-12c5-9-7-15-13-7z'/%3E%3Cpath d='M42 120l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Ccircle cx='198' cy='134' r='6'/%3E%3Cpath d='M86 152c8-8 16 8 24 0'/%3E%3Cpath d='M122 208h16'/%3E%3Cpath d='M24 202c6-6 12 6 18 0'/%3E%3Cpath d='M202 202l6 6M208 202l-6 6'/%3E%3Cpath d='M150 96l5 5-5 5-5-5z'/%3E%3C/g%3E%3C/svg%3E");
+  --chat-pattern-size: 240px 240px;
 }
 
 .dark {
-  --primary: #25b884;
-  --primary-hover: #31c993;
-  --primary-contrast: #05231a;
-  --primary-soft: #12362b;
-  --secondary: #38c2c9;
-  --accent: #f5b54a;
-  --bg: #0c1110;
-  --sidebar: #141a18;
-  --chat-bg: #0f1614;
-  --surface: #1a211f;
-  --surface-elevated: #232b28;
-  --text: #e7eeea;
-  --text-secondary: #a7b5ae;
-  --text-muted: #839089;
-  --border: #26302c;
-  --divider: #1f2724;
-  --bubble-in: #1f2926;
-  --bubble-out: #12503e;
-  --success: #4ade80;
+  /* WhatsApp Web — dark theme */
+  --primary: #00a884;
+  --primary-hover: #06cf9c;
+  --primary-contrast: #111b21;
+  --primary-soft: #103529;
+  --secondary: #53bdeb;
+  --accent: #8696a0;
+  --bg: #0b141a;
+  --cream: #111b21;
+  --sidebar: #111b21;
+  --surface: #111b21;
+  --surface-elevated: #233138;
+  --header: #202c33;
+  --chat-bg: #0b141a;
+  --text: #e9edef;
+  --text-secondary: #8696a0;
+  --text-muted: #667781;
+  --border: #222d34;
+  --divider: #222d34;
+  --bubble-in: #202c33;
+  --bubble-out: #005c4b;
+  --bubble-text: #e9edef;
+  --bubble-meta: #8696a0;
+  --unread: #00a884;
+  --tick: #53bdeb;
+  --success: #00a884;
   --warning: #fbbf24;
-  --error: #f87171;
-  --info: #60a5fa;
-  --chat-pattern: radial-gradient(circle at 1px 1px, rgb(231 238 234 / 0.04) 1px, transparent 0);
-  --shadow-e2: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.32);
-  --shadow-e3: 0 10px 36px rgb(0 0 0 / 0.55);
-  --shadow-e4: 0 18px 52px rgb(0 0 0 / 0.6);
+  --error: #f15c6d;
+  --info: #53bdeb;
+  --overlay: rgb(0 0 0 / 0.55);
+  --chat-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23e9edef' stroke-opacity='0.055' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='30' cy='36' r='7'/%3E%3Cpath d='M106 20v14M99 27h14'/%3E%3Cpath d='M172 46c-6-8-18-2-13 7 3 6 13 12 13 12s10-6 13-12c5-9-7-15-13-7z'/%3E%3Cpath d='M42 120l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Ccircle cx='198' cy='134' r='6'/%3E%3Cpath d='M86 152c8-8 16 8 24 0'/%3E%3Cpath d='M122 208h16'/%3E%3Cpath d='M24 202c6-6 12 6 18 0'/%3E%3Cpath d='M202 202l6 6M208 202l-6 6'/%3E%3Cpath d='M150 96l5 5-5 5-5-5z'/%3E%3C/g%3E%3C/svg%3E");
+  --chat-pattern-size: 240px 240px;
+  --shadow-e2: 0 1px 0.5px rgb(11 20 26 / 0.13), 0 1px 2px rgb(11 20 26 / 0.24);
+  --shadow-e3: 0 4px 16px rgb(0 0 0 / 0.5);
+  --shadow-e4: 0 10px 36px rgb(0 0 0 / 0.6);
 }
 
 * {
@@ -104,8 +126,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 0.90625rem;
-  line-height: 1.55;
+  font-size: 14.2px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -144,10 +166,89 @@ html[data-density='comfortable'] { --row-pad: 0.625rem; }
 .chat-canvas {
   background-color: var(--chat-bg);
   background-image: var(--chat-pattern);
-  background-size: 22px 22px;
+  background-size: var(--chat-pattern-size);
+  background-attachment: local;
 }
 
-.wallpaper-dots { background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 0); background-size: 20px 20px; }
+/**
+ * WhatsApp message bubbles: 7.5px radius with a tail on the first bubble of a run.
+ * The tail is a CSS triangle so no image asset is needed.
+ */
+.wa-bubble {
+  position: relative;
+  border-radius: 7.5px;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+}
+.wa-bubble-out { background: var(--bubble-out); }
+.wa-bubble-in { background: var(--bubble-in); }
+.wa-bubble-out.wa-tail { border-bottom-right-radius: 0; }
+.wa-bubble-in.wa-tail { border-bottom-left-radius: 0; }
+.wa-bubble-out.wa-tail::after,
+.wa-bubble-in.wa-tail::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 13px;
+}
+.wa-bubble-out.wa-tail::after {
+  right: -8px;
+  background: var(--bubble-out);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+.wa-bubble-in.wa-tail::after {
+  left: -8px;
+  background: var(--bubble-in);
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* Consecutive messages from the same sender sit closer together, like WhatsApp. */
+.wa-bubble-stacked.wa-bubble-out:not(.wa-tail) { border-bottom-right-radius: 7.5px; }
+
+/**
+ * WhatsApp list rows: flat, full-bleed, 72px tall, hairline divider, grey hover.
+ * Used by calls, updates, contacts and settings surfaces so they all read as one product.
+ */
+.wa-listrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 72px;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+.wa-listrow:hover { background: var(--bg); }
+.dark .wa-listrow:hover { background: #202c33; }
+.wa-listrow:last-child { border-bottom: 0; }
+.wa-listrow:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.wa-title { font-size: 17px; line-height: 22px; color: var(--text); }
+.wa-sub { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.wa-meta { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.wa-section-label {
+  padding: 14px 16px 6px;
+  font-size: 13.5px;
+  color: var(--primary);
+  background: var(--surface);
+}
+.dark .wa-section-label { color: #00a884; }
+
+/* System / date chips inside the chat canvas. */
+.wa-chip {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 7.5px;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+}
+.dark .wa-chip { background: #182229; color: #8696a0; }
+
+.wallpaper-dots { background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.10) 1px, transparent 0); background-size: 18px 18px; }
 .wallpaper-waves { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 14px); }
 
 .skeleton {

@@ -28,7 +28,7 @@ export default async function OnboardingEntryPage() {
       </Panel>
       <Note>You can skip any step with “Set this up later”. Skipping is recorded, not silently ignored.</Note>
       <div className="flex flex-wrap gap-2">
-        <Link href={nextStep} className="rounded-[var(--radius-md)] bg-[var(--primary)] px-4 py-2.5 text-[13.5px] font-semibold text-[var(--primary-contrast)]">
+        <Link href={nextStep} className="rounded-full bg-[var(--primary)] px-4 py-2.5 text-[13.5px] font-semibold text-[var(--primary-contrast)]">
           Continue
         </Link>
         <Link href="/onboarding/complete" className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-[13.5px] font-semibold">

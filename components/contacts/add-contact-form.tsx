@@ -64,7 +64,7 @@ export function AddContactForm() {
       ) : results.length === 0 ? (
         <EmptyState title="No matching accounts" description="Check the spelling, or invite them to create an account first." />
       ) : (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {results.map((person) => (
             <li key={person.id} className="flex items-center gap-3 px-4 py-2.5">
               <Avatar name={person.name} src={person.avatarUrl ?? null} size="sm" />

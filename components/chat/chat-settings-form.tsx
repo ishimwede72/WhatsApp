@@ -46,20 +46,20 @@ export function ChatSettingsForm({
 
   return (
     <div className="space-y-4">
-      <div className="divide-y divide-[var(--divider)] rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4">
+      <div className="divide-y divide-[var(--divider)] rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4">
         <Switch label="Mute notifications" description="Keep the chat quiet without leaving it" checked={muted} onChange={setMuted} />
         <Switch label="Pin to top" description="Pinned chats sort above the rest" checked={pinned} onChange={setPinned} />
         <Switch label="Archive" description="Hide from the main list until a new message arrives" checked={archived} onChange={setArchived} />
         <Switch label="Add to favorites" description="Filter to favorites from the chat list" checked={favorite} onChange={setFavorite} />
       </div>
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4 py-3">
         <p className="mb-2 text-[13.5px] font-medium">Disappearing messages</p>
         <Segmented ariaLabel="Disappearing messages" value={disappearing} onChange={setDisappearing} options={DISAPPEARING} />
         <p className="mt-2 text-[11.5px] text-[var(--muted)]">
           Server-side retention honours this window for new messages. Existing messages keep their original expiry.
         </p>
       </div>
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[12.5px] text-[var(--text-secondary)]">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4 py-3 text-[12.5px] text-[var(--text-secondary)]">
         Composer preference: {sendOnEnter ? 'Enter sends, Shift+Enter adds a line' : 'Ctrl+Enter sends'} · list density: {density}
       </div>
       <Button onClick={save} loading={pending}>Save chat settings</Button>

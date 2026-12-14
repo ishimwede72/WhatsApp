@@ -16,7 +16,7 @@ export default async function SearchChannelsPage({ searchParams }: { searchParam
       <div className="space-y-4">
         <form action="/app/channels/search" className="flex gap-2">
           <input name="q" defaultValue={q ?? ''} placeholder="Channel name or @handle" aria-label="Search channels" className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[13.5px]" />
-          <button type="submit" className="rounded-[var(--radius-md)] bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Search</button>
+          <button type="submit" className="rounded-full bg-[var(--primary)] px-4 py-2 text-[13px] font-semibold text-[var(--primary-contrast)]">Search</button>
         </form>
         {q ? (
           channels.length ? (

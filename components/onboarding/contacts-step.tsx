@@ -29,7 +29,7 @@ export function OnboardingContactsStep({ suggestions }: { suggestions: PublicUse
       {suggestions.length === 0 ? (
         <EmptyState title="Nobody to suggest yet" description="Once other people join this deployment they will appear here." />
       ) : (
-        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
           {suggestions.map((user) => (
             <li key={user.id} className="flex items-center gap-3 px-4 py-3">
               <Avatar name={user.name} src={user.avatarUrl} size="sm" />

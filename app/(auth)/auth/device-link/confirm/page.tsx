@@ -21,7 +21,7 @@ export default function DeviceLinkConfirmPage() {
       <div className="mt-4 text-left">
         <Note>Linked devices do not get end-to-end encrypted message history backfill; each session reads its own data.</Note>
       </div>
-      <Link href="/app/chats" className="mt-6 inline-flex rounded-[var(--radius-md)] bg-[var(--primary)] px-5 py-2.5 text-[13.5px] font-semibold text-[var(--primary-contrast)]">
+      <Link href="/app/chats" className="mt-6 inline-flex rounded-full bg-[var(--primary)] px-5 py-2.5 text-[13.5px] font-semibold text-[var(--primary-contrast)]">
         Continue to chats
       </Link>
     </div>

@@ -55,7 +55,7 @@ export function SecurityPanel({ security, reducedMotion }: { security: Security;
 
   return (
     <div className="space-y-4">
-      <div className="divide-y divide-[var(--divider)] rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4">
+      <div className="divide-y divide-[var(--divider)] rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-4">
         <Switch
           label="Two-step verification"
           description="Ask for a six-digit PIN after your password"
@@ -74,7 +74,7 @@ export function SecurityPanel({ security, reducedMotion }: { security: Security;
         }} />
       </div>
 
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
         <p className="text-[13.5px] font-medium">Active sessions</p>
         <ul className="mt-2 divide-y divide-[var(--divider)] text-[12.5px]">
           {security.sessions.map((session) => (
@@ -87,7 +87,7 @@ export function SecurityPanel({ security, reducedMotion }: { security: Security;
         </ul>
       </div>
 
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
         <p className="text-[13.5px] font-medium">Recent security activity</p>
         <ul className="mt-2 space-y-1.5 text-[12.5px] text-[var(--text-secondary)]">
           {security.audit.map((entry) => (

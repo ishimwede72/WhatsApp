@@ -53,11 +53,11 @@ export function CreateGroupForm({ contacts }: { contacts: ContactDTO[] }) {
           Members · {selected.length} selected
         </p>
         {contacts.length === 0 ? (
-          <p className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-center text-[12.5px] text-[var(--text-secondary)]">
+          <p className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] px-3 py-4 text-center text-[12.5px] text-[var(--text-secondary)]">
             You need contacts before you can form a group.
           </p>
         ) : (
-          <ul className="max-h-72 divide-y divide-[var(--divider)] overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+          <ul className="max-h-72 divide-y divide-[var(--divider)] overflow-y-auto rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
             {contacts.map((c) => {
               const active = selected.includes(c.userId)
               return (

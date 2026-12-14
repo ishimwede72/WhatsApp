@@ -44,7 +44,7 @@ export function PrivacyForm({ privacy }: { privacy: PrivacySettings }) {
   }
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <div className="space-y-4 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
       <p className="text-[13.5px] font-medium">Bulk edit</p>
       <div className="space-y-3">
         <div>

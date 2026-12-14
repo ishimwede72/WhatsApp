@@ -31,7 +31,7 @@ export function SessionList({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <div className="overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
         <ul className="divide-y divide-[var(--divider)]">
           {sessions.map((session) => (
             <li key={session.id} className="flex items-center gap-3 px-4 py-2.5">

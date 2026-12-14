@@ -12,7 +12,7 @@ export function LanguageForm({ current, options }: { current: string; options: {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <ul className="divide-y divide-[var(--divider)] overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
         {options.map((option) => (
           <li key={option.value}>
             <button

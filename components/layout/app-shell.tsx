@@ -53,7 +53,9 @@ export function AppShell({
   }
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[var(--bg)]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#d1d7db] dark:bg-[#0c1317]">
+      {/* WhatsApp Web's signature top strip above the app card */}
+      <div className="h-[38px] shrink-0 bg-[#00a884] dark:bg-[#111b21]" aria-hidden />
       {offline ? <OfflineBanner /> : !connected ? <ReconnectBar /> : null}
       <div className="flex min-h-0 flex-1">
         <div className="hidden md:block">
@@ -65,7 +67,6 @@ export function AppShell({
     </div>
   )
 }
-
 function ReconnectBar() {
   return (
     <div

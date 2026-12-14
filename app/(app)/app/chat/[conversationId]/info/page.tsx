@@ -21,7 +21,7 @@ export default async function ConversationInfoPage({ params }: { params: Promise
   return (
     <Page title={conversation.title ?? 'Conversation'} back={{ href: `/app/chat/${conversationId}`, label: 'chat' }}>
       <div className="space-y-4">
-        <div className="flex flex-col items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] py-6">
+        <div className="flex flex-col items-center gap-2 rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] py-6">
           <Avatar name={conversation.title ?? 'Chat'} src={conversation.avatarUrl} size="xl" presence={conversation.presence} />
           <p className="text-[16px] font-semibold">{conversation.title}</p>
           <p className="text-[12.5px] text-[var(--text-secondary)]">

@@ -69,7 +69,7 @@ export function ContactSecurityPanel({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <div className="overflow-hidden rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)]">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
             <Star className="h-4 w-4 text-[var(--primary)]" aria-hidden />
@@ -94,7 +94,7 @@ export function ContactSecurityPanel({
         </div>
       </div>
 
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="rounded-[7.5px] border border-[var(--divider)] bg-[var(--surface)] p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Flag className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden />

@@ -8,7 +8,7 @@ type Size = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-[var(--primary)] text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)] shadow-e2 disabled:opacity-55',
+    'bg-[var(--primary)] text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)] disabled:opacity-55',
   secondary: 'bg-[var(--primary-soft)] text-[var(--primary)] hover:brightness-95 dark:hover:brightness-110',
   outline: 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--divider)]',
   ghost: 'text-[var(--text-secondary)] hover:bg-[var(--divider)] hover:text-[var(--text)]',
@@ -17,9 +17,9 @@ const VARIANTS: Record<Variant, string> = {
 }
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-[var(--radius-sm)]',
-  md: 'h-10 px-4 text-[14px] gap-2 rounded-[var(--radius-md)]',
-  lg: 'h-11 px-5 text-[15px] gap-2 rounded-[var(--radius-md)]',
+  sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-full',
+  md: 'h-10 px-5 text-[14px] gap-2 rounded-full',
+  lg: 'h-11 px-6 text-[15px] gap-2 rounded-full',
   icon: 'h-10 w-10 justify-center rounded-full',
   'icon-sm': 'h-8 w-8 justify-center rounded-full',
 }
