@@ -46,7 +46,14 @@ function sameOriginOk(req: NextRequest) {
     const appUrl = process.env.APP_URL
     if (appUrl) allowed.add(new URL(appUrl).origin)
     const host = req.headers.get('host')
-    if (host) allowed.add(`${req.nextUrl.protocol}//${host}`)
+    if (host) {
+      allowed.add(`${req.nextUrl.protocol}//${host}`)
+      // Behind a TLS-terminating proxy the app may see http while the browser sends https;
+      // compare hosts as well so same-host requests are never rejected for scheme drift.
+      if (new URL(origin).host === host) return true
+    }
+    const forwardedProto = req.headers.get('x-forwarded-proto')
+    if (host && forwardedProto) allowed.add(`${forwardedProto.split(',')[0]!.trim()}://${host}`)
     return allowed.has(origin)
   } catch {
     return false
