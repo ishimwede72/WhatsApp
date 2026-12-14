@@ -1,0 +1,73 @@
+{
+  "name": "whatsapp-messenger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent WhatsApp-inspired full-stack messaging platform (Next.js + Node + PostgreSQL/Supabase + Socket.IO).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "node --import tsx scripts/dev.ts",
+    "dev:web": "next dev -p 3000",
+    "build": "next build",
+    "start": "NODE_ENV=production node --import tsx server.ts",
+    "worker": "node --import tsx scripts/worker.ts",
+    "db:dev": "node --import tsx scripts/pglite-server.ts",
+    "db:migrate": "node --import tsx scripts/migrate.ts",
+    "db:seed": "node --import tsx scripts/seed.ts",
+    "db:reset": "node --import tsx scripts/migrate.ts --fresh && npm run db:seed",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:socket": "vitest run tests/socket",
+    "test:e2e": "playwright test",
+    "check:routes": "node --import tsx scripts/check-routes.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.10",
+    "@electric-sql/pglite-socket": "0.3.3",
+    "@hookform/resolvers": "5.2.2",
+    "@node-rs/argon2": "2.0.2",
+    "clsx": "2.1.1",
+    "date-fns": "4.1.0",
+    "ioredis": "5.8.2",
+    "lucide-react": "0.545.0",
+    "next": "15.5.29",
+    "pg": "8.16.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-hook-form": "7.64.0",
+    "socket.io": "4.8.1",
+    "socket.io-client": "4.8.1",
+    "tailwind-merge": "3.3.1",
+    "zod": "4.1.11",
+    "zustand": "5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.14",
+    "@types/node": "22.18.8",
+    "@types/pg": "8.15.5",
+    "@types/react": "19.1.13",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "5.0.4",
+    "eslint": "9.37.0",
+    "eslint-config-next": "15.5.29",
+    "jsdom": "27.0.0",
+    "postcss": "8.5.6",
+    "prettier": "3.6.2",
+    "tailwindcss": "4.1.14",
+    "tsx": "4.20.6",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4",
+    "@playwright/test": "1.56.0"
+  },
+  "overrides": {
+    "@electric-sql/pglite": "0.5.10"
+  },
+  "type": "module"
+}

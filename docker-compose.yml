@@ -1,0 +1,61 @@
+name: whatsapp-messenger
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_URL: http://localhost:3000
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres?sslmode=disable
+      DATABASE_SSL: disable
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-dev-only-session-secret-32chars}
+      SOCKET_TICKET_SECRET: ${SOCKET_TICKET_SECRET:-change-me-dev-only-socket-secret-32chars}
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: var/uploads
+      MAIL_DRIVER: outbox
+      AI_PROVIDER: none
+      JOBS_INLINE: '1'
+    ports:
+      - '3000:3000'
+    volumes:
+      - uploads:/app/var
+
+volumes:
+  db-data:
+  redis-data:
+  uploads:
