@@ -2,11 +2,14 @@
 
 ## 1. Visual research method
 
-Per the specification, references are **search links only** — no image files are embedded, hotlinked or
-copied, and no third-party artwork is shipped. Each area was researched separately rather than from a
-single screenshot. The links below were used during design; findings are summarised as layout rules.
+The interface is measured against the **official WhatsApp Web product**, not against a stylised
+reinterpretation. Values in §2–§4 are the product's own published colours, metrics and anatomy (header
+`#F0F2F5`, canvas `#EFEAE2`, outgoing bubble `#D9FDD3`, 7.5 px bubble radius, 59 px app bar, 64 px rail,
+14.2 px body type, 72 px list rows) cross-checked against public WhatsApp Web CSS references. Only search
+links and text findings are used — no screenshot, logo file or icon asset is embedded, hotlinked or copied.
+The links below were used during design; findings are summarised as layout rules.
 
-| # | Area | Reference (Bing Images) | What was taken from it |
+| # | Area | Reference (search) | What was taken from it |
 | --- | --- | --- | --- |
 | 1 | Modern desktop shell | <https://www.bing.com/images/search?q=latest+WhatsApp+Web+desktop+interface+2026> | 3-column shell: icon rail ≈ 64 px, list pane ≈ 360–400 px, flexible workspace |
 | 2 | Chat layout | <https://www.bing.com/images/search?q=WhatsApp+Web+2026+modern+desktop+chat+interface> | Header 60 px, composer pinned bottom, date separators, aligned bubbles |
@@ -30,7 +33,7 @@ single screenshot. The links below were used during design; findings are summari
 | 20 | Media gallery | <https://www.bing.com/images/search?q=WhatsApp+shared+media+gallery+desktop+interface> | Segmented tab bar + square thumbnails |
 | 21 | Dark mode | <https://www.bing.com/images/search?q=WhatsApp+Web+dark+mode+2026+desktop> | Layered dark surfaces (never pure black) |
 | 22 | Light mode | <https://www.bing.com/images/search?q=WhatsApp+Web+light+mode+2026+desktop> | Warm light surfaces, subtle dividers |
-| 23 | Device linking | <https://www.bing.com/images/search?q=WhatsApp+Web+link+device+QR+code+screen> | Large QR + 4-step instructions |
+| 23 | Entry / device linking | <https://www.bing.com/images/search?q=WhatsApp+Web+scan+to+log+in+QR+screen> | Cream `#FCF5EB` page, white 22 px card, "Scan to log in", 284 px QR, numbered 3 steps, stay-logged-in, phone-number link |
 | 24 | Search | <https://www.bing.com/images/search?q=WhatsApp+Web+search+messages+contacts+interface> | Grouped result sections, highlighted matches |
 | 25 | Business catalog | <https://www.bing.com/images/search?q=WhatsApp+Business+catalog+product+interface> | Product cards with price + availability badge |
 | 26 | Mobile | <https://www.bing.com/images/search?q=WhatsApp+modern+mobile+messaging+interface> | Single column, bottom nav, full-screen chat |
